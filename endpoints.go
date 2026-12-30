@@ -52,6 +52,7 @@ func(c *Instagram) V1SearchHashtags(ctx context.Context,p url.Values)(*Response,
 func(c *Instagram) V1SearchUsers(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v1/search/users",p)}
 func(c *Instagram) V1SearchMusic(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v1/search/music",p)}
 func(c *Instagram) V1FbsearchPlaces(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v1/fbsearch/places",p)}
+func(c *Instagram) V2LocationSearch(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/location/search",p)}
 func(c *Instagram) V1FbsearchTopsearch(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v1/fbsearch/topsearch",p)}
 func(c *Instagram) V2UserById(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/user/by/id",p)}
 func(c *Instagram) V2UserByUsername(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/user/by/username",p)}
@@ -79,6 +80,7 @@ func(c *Instagram) V2TrackByCanonicalId(ctx context.Context,p url.Values)(*Respo
 func(c *Instagram) V2TrackById(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/track/by/id",p)}
 func(c *Instagram) V2HashtagByName(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/hashtag/by/name",p)}
 func(c *Instagram) V2HashtagMediasTop(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/hashtag/medias/top",p)}
+func(c *Instagram) GqlHashtagMedias(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/gql/hashtag/medias",p)}
 func(c *Instagram) V2HashtagMediasRecent(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/hashtag/medias/recent",p)}
 func(c *Instagram) V2HighlightById(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/highlight/by/id",p)}
 func(c *Instagram) V2SearchHashtags(ctx context.Context,p url.Values)(*Response,error){return c.Request(ctx,"/v2/search/hashtags",p)}

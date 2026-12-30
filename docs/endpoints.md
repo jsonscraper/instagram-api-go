@@ -1,6 +1,8 @@
 # Instagram API endpoint reference
 
-97 unique GET routes from the published Postman collection. Configure `license_key` on the client. Query parameters below use the same names as the API; check Postman for required/optional rules.
+99 unique GET routes. Configure `license_key` on the client. Query parameters below use the same names as the API; check Postman for required/optional rules.
+
+New integrations can use `/gql/topsearch` for mixed search, `/gql/hashtag/medias` for hashtag results ranked by relevance, and `/v2/location/search` for places. Existing method names are kept. Start fresh when migrating a retired cursor. Use `ig.next_page_id` for pagination on `/gql/hashtag/medias` and the v2 hashtag routes. The hashtag recent routes now use relevance ranking. The GraphQL comment aliases return the current v2 comment shapes, with upstream ordering.
 
 | SDK method | GET path | Query parameters | Purpose |
 | --- | --- | --- | --- |
@@ -45,15 +47,15 @@
 | `V1LocationMediasRecentChunk` | `/v1/location/medias/recent/chunk` | `location_pk`, `max_id`, `cache_timeout` | Get location recent medias (chunked) |
 | `V1LocationSearch` | `/v1/location/search` | `lat`, `lng`, `cache_timeout` | Search locations |
 | `V1HashtagByName` | `/v1/hashtag/by/name` | `name`, `cache_timeout` | Get hashtag by name |
-| `V1HashtagMediasTop` | `/v1/hashtag/medias/top` | `name`, `amount`, `cache_timeout` | Get hashtag top medias |
-| `V1HashtagMediasTopChunk` | `/v1/hashtag/medias/top/chunk` | `name`, `max_id`, `cache_timeout` | Get hashtag top medias (chunked) |
-| `V1HashtagMediasTopRecentChunk` | `/v1/hashtag/medias/top/recent/chunk` | `name`, `max_id`, `cache_timeout` | Get hashtag recent medias (chunked) |
-| `V1HashtagMediasClipsChunk` | `/v1/hashtag/medias/clips/chunk` | `name`, `max_id`, `cache_timeout` | Get hashtag clips (chunked) |
+| `V1HashtagMediasTop` | `/v1/hashtag/medias/top` | `name`, `amount`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
+| `V1HashtagMediasTopChunk` | `/v1/hashtag/medias/top/chunk` | `name`, `max_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
+| `V1HashtagMediasTopRecentChunk` | `/v1/hashtag/medias/top/recent/chunk` | `name`, `max_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
+| `V1HashtagMediasClipsChunk` | `/v1/hashtag/medias/clips/chunk` | `name`, `max_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
 | `V1SearchHashtags` | `/v1/search/hashtags` | `query`, `cache_timeout` | Search hashtags |
 | `V1SearchUsers` | `/v1/search/users` | `query`, `cache_timeout` | Search users |
 | `V1SearchMusic` | `/v1/search/music` | `query`, `cache_timeout` | Search music |
-| `V1FbsearchPlaces` | `/v1/fbsearch/places` | `query`, `lat`, `lng`, `cache_timeout` | Search places |
-| `V1FbsearchTopsearch` | `/v1/fbsearch/topsearch` | `query`, `cache_timeout` | Top search |
+| `V1FbsearchPlaces` | `/v1/fbsearch/places` | `query`, `lat`, `lng`, `cache_timeout` | Search Instagram places by name (compatibility route for /v2/location/search) |
+| `V1FbsearchTopsearch` | `/v1/fbsearch/topsearch` | `query`, `cache_timeout` | Search Instagram top results (compatibility route for /gql/topsearch) |
 | `V2UserById` | `/v2/user/by/id` | `id`, `cache_timeout` | Get user info by ID |
 | `V2UserByUsername` | `/v2/user/by/username` | `username`, `cache_timeout` | Get user info by username |
 | `V2UserstreamById` | `/v2/userstream/by/id` | `id`, `cache_timeout` | Get user info stream by ID |
@@ -62,7 +64,7 @@
 | `V2UserStoriesByUsername` | `/v2/user/stories/by/username` | `username`, `force`, `safe_int`, `cache_timeout` | Get user stories by username |
 | `V2UserClips` | `/v2/user/clips` | `user_id`, `page_id`, `safe_int`, `cache_timeout` | Get user reels by ID |
 | `V2UserFollowing` | `/v2/user/following` | `user_id`, `page_id`, `cache_timeout` | Get user following list |
-| `V2UserFollowers` | `/v2/user/followers` | `user_id`, `page_id`, `cache_timeout` | Get user followers list |
+| `V2UserFollowers` | `/v2/user/followers` | `user_id`, `page_id`, `cache_timeout` | Get one page of Instagram followers |
 | `V2UserTagMedias` | `/v2/user/tag/medias` | `user_id`, `page_id`, `cache_timeout` | Get media where user is tagged |
 | `V2UserHighlights` | `/v2/user/highlights` | `user_id`, `amount`, `force`, `cache_timeout` | Get user highlights by ID |
 | `V2UserHighlightsByUsername` | `/v2/user/highlights/by/username` | `username`, `amount`, `force`, `cache_timeout` | Get user highlights by username (by ID is faster) |
@@ -79,17 +81,17 @@
 | `V2TrackByCanonicalId` | `/v2/track/by/canonical/id` | `canonical_id`, `page_id`, `cache_timeout` | Get music feed by canonical ID |
 | `V2TrackById` | `/v2/track/by/id` | `track_id`, `page_id`, `cache_timeout` | Get music feed by ID |
 | `V2HashtagByName` | `/v2/hashtag/by/name` | `name`, `cache_timeout` | Get hashtag by name |
-| `V2HashtagMediasTop` | `/v2/hashtag/medias/top` | `name`, `page_id`, `cache_timeout` | Get hashtag top medias |
-| `V2HashtagMediasRecent` | `/v2/hashtag/medias/recent` | `name`, `page_id`, `cache_timeout` | Get hashtag recent medias |
+| `V2HashtagMediasTop` | `/v2/hashtag/medias/top` | `name`, `page_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
+| `V2HashtagMediasRecent` | `/v2/hashtag/medias/recent` | `name`, `page_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance (compatibility route for /gql/hashtag/medias) |
 | `V2HighlightById` | `/v2/highlight/by/id` | `id`, `cache_timeout` | Get highlight by ID |
 | `V2SearchHashtags` | `/v2/search/hashtags` | `query`, `page_token`, `cache_timeout` | Search hashtags |
 | `V2SearchMusic` | `/v2/search/music` | `query`, `next_max_id`, `cache_timeout` | Search music |
 | `V2FbsearchAccounts` | `/v2/fbsearch/accounts` | `query`, `page_token`, `cache_timeout` | Search accounts (users) |
-| `V2FbsearchPlaces` | `/v2/fbsearch/places` | `query`, `cache_timeout` | Search places (locations) |
-| `V2FbsearchTopsearch` | `/v2/fbsearch/topsearch` | `query`, `next_max_id`, `cache_timeout` | Top search |
-| `V2FbsearchReels` | `/v2/fbsearch/reels` | `query`, `reels_max_id`, `cache_timeout` | Search reels (clips) |
-| `GqlCommentsChunk` | `/gql/comments/chunk` | `media_id`, `sort_order`, `end_cursor`, `cache_timeout` | Get comments list by media ID (chunked) |
-| `GqlCommentsThreadedChunk` | `/gql/comments/threaded/chunk` | `media_id`, `comment_id`, `end_cursor`, `cache_timeout` | Get threaded replies list by comment ID (chunked) |
+| `V2FbsearchPlaces` | `/v2/fbsearch/places` | `query`, `cache_timeout` | Search Instagram places by name (compatibility route for /v2/location/search) |
+| `V2FbsearchTopsearch` | `/v2/fbsearch/topsearch` | `query`, `next_max_id`, `cache_timeout` | Search Instagram top results (compatibility route for /gql/topsearch) |
+| `V2FbsearchReels` | `/v2/fbsearch/reels` | `query`, `reels_max_id`, `cache_timeout` | Search Instagram top results that may include Reels (compatibility route for /gql/topsearch) |
+| `GqlCommentsChunk` | `/gql/comments/chunk` | `media_id`, `sort_order`, `end_cursor`, `cache_timeout` | Get comments for a post (compatibility route for /v2/media/comments) |
+| `GqlCommentsThreadedChunk` | `/gql/comments/threaded/chunk` | `media_id`, `comment_id`, `end_cursor`, `cache_timeout` | Get replies to a comment (compatibility route for /v2/media/comments/replies) |
 | `GqlCommentLikersChunk` | `/gql/comment/likers/chunk` | `comment_id`, `end_cursor`, `cache_timeout` | Get comment likers list by comment ID (chunked) |
 | `GqlTopsearch` | `/gql/topsearch` | `query`, `cache_timeout` | Search top content by keyword |
 | `GqlMediaLikers` | `/gql/media/likers` | `media_id`, `cache_timeout` | Get media likers by media ID |
@@ -100,4 +102,6 @@
 | `GqlUserClips` | `/gql/user/clips` | `user_id`, `max_id`, `sort_by_views`, `flat`, `cache_timeout` | Get user clips (reels) |
 | `GqlUserMedias` | `/gql/user/medias` | `user_id`, `profile_grid_items_cursor`, `flat`, `cache_timeout` | Get user profile media (grid) |
 | `V3FbsearchAccounts` | `/v3/fbsearch/accounts` | `query`, `page_token`, `cache_timeout` | Search users |
-| `V3FbsearchPlaces` | `/v3/fbsearch/places` | `query`, `cache_timeout` | Search places (locations) |
+| `V3FbsearchPlaces` | `/v3/fbsearch/places` | `query`, `cache_timeout` | Search Instagram places by name (compatibility route for /v2/location/search) |
+| `GqlHashtagMedias` | `/gql/hashtag/medias` | `name`, `page_id`, `cache_timeout` | Find Instagram posts and Reels ranked by hashtag relevance |
+| `V2LocationSearch` | `/v2/location/search` | `query`, `lat`, `lng`, `cache_timeout` | Search Instagram places by name |

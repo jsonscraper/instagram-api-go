@@ -780,3 +780,18 @@ go run examples/endpoints/v3_fbsearch_accounts.go --help
 go run examples/endpoints/v3_fbsearch_places.go --help
 ```
 
+## Find Instagram posts and Reels ranked by hashtag relevance
+
+[Open the complete example](endpoints/gql_hashtag_medias.go) · `GET /gql/hashtag/medias`
+
+```sh
+go run examples/endpoints/gql_hashtag_medias.go --help
+```
+
+## Search Instagram places by name
+
+[Open the complete example](endpoints/v2_location_search.go) · `GET /v2/location/search`
+
+```sh
+go run examples/endpoints/v2_location_search.go --help
+```
